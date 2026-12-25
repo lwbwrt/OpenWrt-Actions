@@ -241,6 +241,10 @@ pushd feeds/packages/net/zerotier
 	}
 popd
 
+# 复制 uclient 补丁
+mkdir -p feeds/packages/libs/uclient/patches
+cp -f ${GITHUB_WORKSPACE}/patch/uclient/*.patch feeds/packages/libs/uclient/patches/
+
 # Realtek driver - R8168 & R8125 & R8126 & R8152 & R8101 & r8127
 #rm -rf package/kernel/{r8168,r8101,r8125,r8126,r8127}
 #git clone https://github.com/sbwml/package_kernel_r8168 package/kernel/r8168

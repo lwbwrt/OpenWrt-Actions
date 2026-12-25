@@ -1,0 +1,21 @@
+Subject: [PATCH] ucode: free SSL context after uclient_free()
+
+Keep the SSL context alive until client teardown completes.
+
+diff --git a/ucode.c b/ucode.c
+index 4649ed9..1bc0609 100644
+--- a/ucode.c
++++ b/ucode.c
+@@ -55,10 +55,10 @@ static void free_uclient(void *ptr)
+ 		return;
+ 
+ 	ucl = cl->priv;
+-	if (ucl->ssl_ctx)
+-		ucl->ssl_ops->context_free(ucl->ssl_ctx);
+ 	ucv_array_set(registry, ucl->idx, NULL);
+ 	uclient_free(cl);
++	if (ucl->ssl_ctx)
++		ucl->ssl_ops->context_free(ucl->ssl_ctx);
+ 	free(ucl);
+ }
+ 

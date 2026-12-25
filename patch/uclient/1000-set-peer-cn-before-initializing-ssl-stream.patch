@@ -1,0 +1,38 @@
+From 72bfca99046c3ae15d94794a6fc0d36d94a8e49f Mon Sep 17 00:00:00 2001
+From: Au Ychen <au-ychen@foxmail.com>
+Date: Wed, 16 Dec 2026 14:48:27 +0800
+Subject: [PATCH] uclient-http: set peer CN before initializing SSL stream
+
+uclient_setup_https() currently calls init_fd() before set_peer_cn().
+init_fd() creates the SSL session and may immediately start the TLS
+handshake, so peer_cn is still NULL when certificate hostname
+verification runs. This causes valid_cn to remain false and results
+in a spurious UCLIENT_ERROR_SSL_CN_MISMATCH error:
+
+  Server hostname does not match SSL certificate
+
+This is observable with HTTPS servers that require SNI or return a
+default certificate before the hostname is configured.
+
+Set peer_cn before init_fd() so the peer hostname is available before
+the SSL session is initialized and the handshake begins.
+
+Signed-off-by: Au Ychen <au-ychen@foxmail.com>
+---
+ uclient-http.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/uclient-http.c b/uclient-http.c
+index e9dbeb4..b6978d9 100644
+--- a/uclient-http.c
++++ b/uclient-http.c
+@@ -1045,8 +1045,8 @@ static int uclient_setup_https(struct uclient_http *uh)
+ 	uh->ussl.notify_verify_error = uclient_ssl_notify_verify_error;
+ 	uh->ussl.notify_connected = uclient_ssl_notify_connected;
+ 	uh->ussl.server_name = uh->uc.url->host;
+-	uh->ssl_ops->init_fd(&uh->ussl, uh->fd, uh->ssl_ctx, false);
+ 	uh->ssl_ops->set_peer_cn(&uh->ussl, uh->uc.url->host);
++	uh->ssl_ops->init_fd(&uh->ussl, uh->fd, uh->ssl_ctx, false);
+ 
+ 	return 0;
+ }
