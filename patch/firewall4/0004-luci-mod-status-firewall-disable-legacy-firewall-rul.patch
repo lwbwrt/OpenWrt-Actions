@@ -6,20 +6,22 @@ Subject: [PATCH 4/7] luci-mod-status: firewall: disable legacy firewall rule
 
 Signed-off-by: sbwml <admin@cooluc.com>
 ---
- .../resources/view/status/nftables.js         | 14 ------------
+ .../resources/view/status/nftables.js         | 16 ----------------
  .../share/luci/menu.d/luci-mod-status.json    | 22 ++++++++++++++++---
- 2 files changed, 19 insertions(+), 17 deletions(-)
+ 2 files changed, 19 insertions(+), 19 deletions(-)
 
 diff --git a/modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js b/modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js
-index 682c29f872..1ebc17bfbd 100644
+index a01a05b48a..e2e906abb5 100644
 --- a/modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js
 +++ b/modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js
-@@ -773,23 +773,9 @@ return view.extend({
+@@ -795,25 +795,9 @@ return view.extend({
  		return node;
  	},
  
 -	checkLegacyRules(ipt4save, ipt6save) {
--		if (ipt4save.match(/\n-A /) || ipt6save.match(/\n-A /)) {
+-		const legacy = /\n-A |\n:(INPUT|FORWARD|OUTPUT|PREROUTING|POSTROUTING) (?!ACCEPT)[A-Z]+ /;
+-
+-		if (legacy.test(ipt4save) || legacy.test(ipt6save)) {
 -			ui.addNotification(_('Legacy rules detected'), [
 -				E('p', _('There are legacy iptables rules present on the system. Mixing iptables and nftables rules is discouraged and may lead to incomplete traffic filtering.')),
 -				E('button', {

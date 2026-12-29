@@ -14,10 +14,10 @@ Signed-off-by: sbwml <admin@cooluc.com>
  2 files changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js b/applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js
-index 8a70b4bd29..ced8785dcc 100644
+index 9077b5cd1a..389d23b8f1 100644
 --- a/applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js
 +++ b/applications/luci-app-package-manager/htdocs/luci-static/resources/view/package-manager.js
-@@ -1084,7 +1084,7 @@ function handleUpload(ev)
+@@ -1166,7 +1166,7 @@ function handleUpload(ev)
  				}, _('Cancel')), ' ',
  				E('div', {
  					'class': 'btn cbi-button-action',
@@ -27,7 +27,7 @@ index 8a70b4bd29..ced8785dcc 100644
  					'click': function(ev) {
  						handlePkg(ev).finally(function() {
 diff --git a/applications/luci-app-package-manager/root/usr/libexec/package-manager-call b/applications/luci-app-package-manager/root/usr/libexec/package-manager-call
-index 3a4175783a..7fa58f9060 100755
+index 6568a62a61..7c83a53f78 100755
 --- a/applications/luci-app-package-manager/root/usr/libexec/package-manager-call
 +++ b/applications/luci-app-package-manager/root/usr/libexec/package-manager-call
 @@ -27,7 +27,7 @@ case "$action" in
@@ -46,8 +46,8 @@ index 3a4175783a..7fa58f9060 100755
 +					install-upload)
 +						action="add --allow-untrusted"
 +					;;
- 					update)
- 						action="update"
+ 					remove)
+ 						action="del"
  					;;
 -- 
 2.43.5
